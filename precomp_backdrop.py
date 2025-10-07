@@ -102,8 +102,9 @@ def changeBDcolor():
     try:
 
         mynode = nuke.thisNode()
+        swPrecompCheck = mynode.knob('precomp').value()
 
-        if mynode.Class() == "Switch":
+        if mynode.Class() == "Switch" and swPrecompCheck == True:
             myXpos = mynode.xpos()
             myYpos = mynode.ypos()
 
@@ -112,37 +113,30 @@ def changeBDcolor():
             try:
 
                 BDname = BDnode['name'].getValue()
-                swPrecompCheck = mynode.knob('precomp').value()
                 bdLabel = nuke.toNode(BDname).knob('label')
                 bdTileColor = nuke.toNode(BDname).knob('tile_color')
 
-                if swPrecompCheck == True:
-                    if nuke.toNode(BDname).knob('z_order').getValue() == 5:
-                        bdLabel.setValue('Precomp')
 
-                        nodeDependecies = mynode.dependencies(nuke.INPUTS)
-                        depName = nodeDependecies[0]['name'].getValue()
-                        mynode['name'].setValue('SW_'+depName)
-                        nuke.toNode(BDname).knob('note_font_size').setValue(60)
+                if nuke.toNode(BDname).knob('z_order').getValue() == 5:
+                    bdLabel.setValue('Precomp')
 
-                    if mynode.knob('which').getValue() == 0 or mynode.knob('disable').getValue() == True:
-                        if bdLabel.getValue() == 'Precomp' or bdLabel.getValue() == 'precomp' or bdLabel.getValue() == 'PRECOMP':
-                            if nuke.toNode(BDname).knob('z_order').getValue() == 5:
-                                bdTileColor.setValue(red)
+                    nodeDependecies = mynode.dependencies(nuke.INPUTS)
+                    depName = nodeDependecies[0]['name'].getValue()
+                    mynode['name'].setValue('SW_'+depName)
+                    nuke.toNode(BDname).knob('note_font_size').setValue(60)
 
-                    else:
-                        if bdLabel.getValue() == 'Precomp' or bdLabel.getValue() == 'precomp' or bdLabel.getValue() == 'PRECOMP':
-                            if nuke.toNode(BDname).knob('z_order').getValue() == 5:
-                                bdTileColor.setValue(green)
+                if mynode.knob('which').getValue() == 0 or mynode.knob('disable').getValue() == True:
+                    if bdLabel.getValue() == 'Precomp' or bdLabel.getValue() == 'precomp' or bdLabel.getValue() == 'PRECOMP':
+                        if nuke.toNode(BDname).knob('z_order').getValue() == 5:
+                            bdTileColor.setValue(red)
 
                 else:
                     if bdLabel.getValue() == 'Precomp' or bdLabel.getValue() == 'precomp' or bdLabel.getValue() == 'PRECOMP':
-                        bdLabel.setValue('')
-                    if bdTileColor.getValue() == green or bdTileColor.getValue() == red:
-                        bdTileColor.setValue(random.randint(0, 99999999))
+                        if nuke.toNode(BDname).knob('z_order').getValue() == 5:
+                            bdTileColor.setValue(green)
 
             except TypeError:
-                print("Error in precomp switch node")
+                print("Error in precomp switch node test")
 
     except ValueError:
         print("No node selected")
