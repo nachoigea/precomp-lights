@@ -99,6 +99,8 @@ def changeBDcolor():
     red = 4278190335
     green = 16711935
 
+    precomp_text_values = ["Precomp", "precomp", "PRECOMP"]
+
     try:
 
         mynode = nuke.thisNode()
@@ -126,12 +128,12 @@ def changeBDcolor():
                     nuke.toNode(BDname).knob('note_font_size').setValue(60)
 
                 if mynode.knob('which').getValue() == 0 or mynode.knob('disable').getValue() == True:
-                    if bdLabel.getValue() == 'Precomp' or bdLabel.getValue() == 'precomp' or bdLabel.getValue() == 'PRECOMP':
+                    if bdLabel.getValue() in precomp_text_values:
                         if nuke.toNode(BDname).knob('z_order').getValue() == 5:
                             bdTileColor.setValue(red)
 
                 else:
-                    if bdLabel.getValue() == 'Precomp' or bdLabel.getValue() == 'precomp' or bdLabel.getValue() == 'PRECOMP':
+                    if bdLabel.getValue() in precomp_text_values:
                         if nuke.toNode(BDname).knob('z_order').getValue() == 5:
                             bdTileColor.setValue(green)
 
@@ -140,23 +142,6 @@ def changeBDcolor():
 
     except ValueError:
         print("No node selected")
-
-
-def enablePrecompSwitch():
-
-    for mynode in nuke.allNodes():
-        if mynode.Class() == "Switch":
-            myXpos = mynode.xpos()
-            myYpos = mynode.ypos()
-            BDnode = getBDNode(myXpos, myYpos)
-
-            if BDnode != None and BDnode.knob('label').getValue() == 'Precomp':
-                mynode.knob('disable').setValue(0)
-
-            else:
-                print("switch out of backdrop")
-
-nuke.menu( 'Nuke' ).addCommand('Utilities/Enable Precomps', enablePrecompSwitch, 'Ctrl+Alt+B')
 
 try:
     mynode = nuke.thisNode()

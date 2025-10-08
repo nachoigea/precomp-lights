@@ -4,7 +4,7 @@ import PySide2.QtWidgets as QtWidgets
 import PySide2.QtGui as QtGui
 from PySide2.QtCore import Qt
 
-from nukescripts import panels
+#import nukescripts
 
 import precomp_backdrop as pcbd
 
@@ -15,6 +15,8 @@ class precompPanel(QtWidgets.QWidget):
         QtWidgets.QWidget.__init__(self, parent)
 
         nuke.precomp_panel = self
+
+        self.setWindowFlags(Qt.WindowStaysOnTopHint)
 
         self.switchPrecompNodes = self.findPrecompSwitch()
         self.listSwitchNodeNames =  list(self.switchPrecompNodes.keys())
@@ -158,7 +160,5 @@ class precompPanel(QtWidgets.QWidget):
         
         return switchDict
 
-
-my_panel = precompPanel()
-
-panels.registerWidgetAsPanel('precompPanel', 'Precomp Panel', 'uk.co.thefoundry.NukeWindow')
+#nukescripts.registerWidgetAsPanel('precompPanel', 'Precomp Panel', 'uk.co.thefoundry.precompPanel')
+nuke.menu( 'Nuke' ).addCommand('Precomp Panel', lambda: precompPanel().show(), 'Alt+Shift+d')
